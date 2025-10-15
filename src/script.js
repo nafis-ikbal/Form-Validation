@@ -6,21 +6,41 @@ const message = document.querySelector("#message");
 const submit = document.querySelector(".btn");
 const submitError = document.querySelector(".alert");
 
+// Update validation message styling based on state
+function setValidationState(element, type, message) {
+  element.classList.remove("text-error", "text-success");
+
+  if (type === "success") {
+    element.classList.add("text-success");
+    element.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i>${message}`;
+    return;
+  }
+
+  element.classList.add("text-error");
+  element.textContent = message;
+}
+
+// Reset feedback styling to default state
+function resetValidationState(element) {
+  element.classList.remove("text-success");
+  element.classList.add("text-error");
+  element.textContent = "";
+}
+
 //full name validation
 function validateFullName() {
   const nameError = fullName.nextElementSibling;   //access span
   const fullNameValue = fullName.value;
 
   if(fullNameValue.length == 0) {
-    nameError.innerHTML = 'name is required';
+    setValidationState(nameError, "error", "Name is required");
     return false;
   }
   if(!fullNameValue.match(/^[A-Za-z]+\s+[A-Za-z]+$/)) {
-    nameError.innerHTML = 'write full name';
+    setValidationState(nameError, "error", "Write full name");
     return false;
   }
-  nameError.classList.remove('text-red-500');
-  nameError.innerHTML = '<i class="fa-solid fa-circle-check text-green-500"></i> validated'
+  setValidationState(nameError, "success", "Validated");
   return true;
 }
 
@@ -32,19 +52,18 @@ function validatePhoneNumber() {
   const phoneValue = phone.value;
 
   if(phoneValue.length == 0) {
-    phoneError.innerHTML = 'phone no. is required';
+    setValidationState(phoneError, "error", "Phone no. is required");
     return false;
   }
   if(phoneValue.length !== 11) {
-    phoneError.innerHTML = 'phone no. should be 11 digits';
+    setValidationState(phoneError, "error", "Phone no. should be 11 digits");
     return false;
   }
   if(!phoneValue.match(/[0-9]{11}$/)) {
-    phoneError.innerHTML = 'phone no. should be only digits';
+    setValidationState(phoneError, "error", "Phone no. should be only digits");
     return false;
   }
-  phoneError.classList.remove('text-red-500');
-  phoneError.innerHTML = '<i class="fa-solid fa-circle-check text-green-500"></i> validated'
+  setValidationState(phoneError, "success", "Validated");
   return true;
 }
 
@@ -56,15 +75,14 @@ function validateEmail() {
   const emailValue = email.value;
 
   if(emailValue.length == 0) {
-    emailError.innerHTML = 'email is required';
+    setValidationState(emailError, "error", "Email is required");
     return false;
   }
   if(!emailValue.match(/^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/)) {
-    emailError.innerHTML = 'invalid email';
+    setValidationState(emailError, "error", "Invalid email");
     return false;
   }
-  emailError.classList.remove('text-red-500');
-  emailError.innerHTML = '<i class="fa-solid fa-circle-check text-green-500"></i> validated'
+  setValidationState(emailError, "success", "Validated");
   return true;
 }
 
@@ -78,12 +96,11 @@ function validateMessage() {
   let needChar = requiredChar - messageValue.length;
 
   if(needChar > 0) {
-    messageError.innerHTML = needChar + ' more characters need';
+    setValidationState(messageError, "error", `${needChar} more characters need`);
     return false;
   }
 
-  messageError.classList.remove('text-red-500');
-  messageError.innerHTML = '<i class="fa-solid fa-circle-check text-green-500"></i> validated'
+  setValidationState(messageError, "success", "Validated");
   return true;
 }
 
@@ -113,10 +130,10 @@ function handleSubmit(e) {
       phone.value = '';
       email.value = '';
       message.value = '';
-      fullName.nextElementSibling.innerHTML = '';
-      phone.nextElementSibling.innerHTML = '';
-      email.nextElementSibling.innerHTML = '';
-      message.nextElementSibling.innerHTML = '';
+      resetValidationState(fullName.nextElementSibling);
+      resetValidationState(phone.nextElementSibling);
+      resetValidationState(email.nextElementSibling);
+      resetValidationState(message.nextElementSibling);
 
       return true;
   }

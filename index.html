@@ -8,43 +8,44 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.23.0/dist/sweetalert2.min.css">
   <title>Form Validation</title>
 </head>
-<body class="bg-stone-300 h-screen flex items-center justify-center">
-  <div class="bg-white w-[36rem] rounded-xl px-8 py-4">
-    <h2 class="text-4xl font-semibold tracking-wider text-center mb-2">Form Validation</h2>
+<body class="bg-base-200 min-h-screen flex items-center justify-center text-base-content">
+  <div class="bg-base-100 w-full max-w-xl lg:max-w-2xl xl:max-w-4xl rounded-xl px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 py-4 sm:py-5 md:py-6 lg:py-7 xl:py-8 shadow-xl border border-base-300 mx-4">
+    <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-semibold tracking-wider text-center mb-2 text-orange-500">Form Validation</h2>
+
     <form>
       <fieldset class="fieldset">
-        <legend class="fieldset-legend text-base">Enter your Full Name:</legend>
-        <input type="text" class="input w-full" placeholder="eg: nafis ikbal" id="name"/>
-        <span class="text-sm text-red-500"></span>
+        <legend class="fieldset-legend text-teal-500 text-sm sm:text-base lg:text-lg xl:text-xl">Enter your Full Name:</legend>
+        <input type="text" class="input w-full text-sm sm:text-base lg:text-lg xl:text-xl" placeholder="eg: nafis ikbal" id="name"/>
+        <span class="text-xs sm:text-sm lg:text-base xl:text-lg text-error transition-colors"></span>
       </fieldset>
 
       <fieldset class="fieldset">
-        <legend class="fieldset-legend text-base">Enter your Phone Number:</legend>
-        <input type="tel" class="input w-full" placeholder="eg: 01800000000" id="phone"/>
-        <span class="text-sm text-red-500"></span>
+        <legend class="fieldset-legend text-sm sm:text-base lg:text-lg xl:text-xl text-teal-500">Enter your Phone Number:</legend>
+        <input type="tel" class="input w-full text-sm sm:text-base lg:text-lg xl:text-xl bg-base-200 text-base-content/70 placeholder:text-base-content/40" placeholder="eg: 01800000000" id="phone"/>
+        <span class="text-xs sm:text-sm lg:text-base xl:text-lg text-error transition-colors"></span>
       </fieldset>
 
       <fieldset class="fieldset">
-        <legend class="fieldset-legend text-base">Enter your Email Adress:</legend>
-        <input type="email" class="input w-full" placeholder="eg: demo.23@email.com" id="email"/>
-        <span class="text-sm text-red-500"></span>
+        <legend class="fieldset-legend text-sm sm:text-base lg:text-lg xl:text-xl text-teal-500">Enter your Email Adress:</legend>
+        <input type="email" class="input w-full text-sm sm:text-base lg:text-lg xl:text-xl bg-base-200 text-base-content/70 placeholder:text-base-content/40" placeholder="eg: demo.23@email.com" id="email"/>
+        <span class="text-xs sm:text-sm lg:text-base xl:text-lg text-error transition-colors"></span>
       </fieldset>
 
       <fieldset class="fieldset">
-        <legend class="fieldset-legend text-base">Drop your message here:</legend>
-        <textarea class="textarea w-full" placeholder="some comments" id="message"></textarea>
-        <span class="text-sm text-red-500"></span>
+        <legend class="fieldset-legend text-sm sm:text-base lg:text-lg xl:text-xl text-teal-500">Drop your message here:</legend>
+        <textarea class="textarea w-full text-sm sm:text-base lg:text-lg xl:text-xl bg-base-200 text-base-content/70 placeholder:text-base-content/40" placeholder="some comments" id="message"></textarea>
+        <span class="text-xs sm:text-sm lg:text-base xl:text-lg text-error transition-colors"></span>
       </fieldset>
 
       <div class="flex justify-center mt-2">
-        <button class="btn btn-lg btn-accent">Submit</button>
+        <button class="btn btn-lg btn-accent text-sm sm:text-base lg:text-lg xl:text-xl text-white/90">Submit</button>
       </div>
 
       <div role="alert" class="alert alert-error mt-3 hidden">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 sm:h-6 sm:w-6 lg:h-7 lg:w-7 xl:h-8 xl:w-8 shrink-0 stroke-current text-error-content/80" fill="none" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
-        <span class="text-base italic tracking-wider">Please fill the required field...</span>
+        <span class="text-sm sm:text-base lg:text-lg xl:text-xl italic tracking-wider text-error-content/80">Please fill the required field...</span>
       </div>
     </form>
   </div>

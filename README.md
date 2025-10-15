@@ -16,7 +16,7 @@ Check out the live demo: [Form Validation](https://form-validation-0.vercel.app/
   - ✅ Message: Minimum 20 characters required
 - **Visual Feedback**: Green checkmarks for valid fields, red error messages for invalid ones
 - **Success Notification**: Beautiful SweetAlert2 popup on successful form submission
-<!-- - **Responsive Design**: Works seamlessly on desktop and mobile devices -->
+- **Responsive Design**: Works seamlessly on desktop and mobile devices
 - **Modern UI**: Clean, minimalist design with TailwindCSS and DaisyUI
 
 ## 🛠️ Technologies Used
